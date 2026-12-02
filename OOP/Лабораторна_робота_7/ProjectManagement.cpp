@@ -10,29 +10,36 @@ ProjectManagement::ProjectManagement(const string& project_name, const string& d
     Projects.insert({project_name, {{descr_, false}}});
 }
 
-void ProjectManagement::addTask(const string& project_name, const string& descr_) {
+void ProjectManagement::addTask(const string& project_name,
+                                const string& descr_) {
     if (!Projects.contains(project_name))
         throw logic_error("Project not found!");
 
     auto &tasks = Projects[project_name];
 
-    for (const auto &task : tasks) {
-        if (task.first == descr_)
-            throw logic_error("Task already exists!");
-    }
+    auto it = std::find_if(tasks.begin(), tasks.end(),
+        [&descr_](const pair<string, bool>& task) {
+            return task.first == descr_;
+        });
+
+    if (it != tasks.end())
+        throw logic_error("Task already exists!");
 
     tasks.emplace_back(descr_, false);
 
     cout << "Task added successfully!" << endl;
 }
 
-void ProjectManagement::deleteTask(const string& project_name, const string& descr_) {
+void ProjectManagement::deleteTask(const string& project_name,
+                                   const string& descr_) {
     if (!Projects.contains(project_name))
         throw logic_error("Project not found!");
 
     auto &tasks = Projects[project_name];
 
-    for (auto it = tasks.begin(); it != tasks.end(); ++it) {
+    vector<pair<string, bool>>::iterator it;
+
+    for (it = tasks.begin(); it != tasks.end(); ++it) {
         if (it->first == descr_) {
             tasks.erase(it);
 
@@ -43,7 +50,6 @@ void ProjectManagement::deleteTask(const string& project_name, const string& des
 
     throw logic_error("Task not found!");
 }
-
 void ProjectManagement::addProject(const string& project_name) {
     if (!Projects.insert({project_name, {}}).second)
         throw logic_error("Project already exists!");

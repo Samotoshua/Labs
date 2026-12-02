@@ -15,7 +15,6 @@ using std::map, std::string, std::vector, std::pair, std::fstream, std::iterator
 class ProjectManagement {
     private:
         map<string, vector<pair<string, bool>>> Projects;
-        inline static int count = 0;
 
     public:
         ProjectManagement();
