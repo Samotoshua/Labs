@@ -29,4 +29,11 @@ add_executable(ListWithCircleWithIterator List/ListWithCircleWithIterator.cpp)
 add_executable(ListWithCircleOneDirectionWithIterator List/ListWithCircleOneDirectionWithIterator.cpp)
 add_executable(Lab3_Stack Labs/Lab3_Stack.cpp)
 add_executable(Lab3_Queue Labs/Lab3_Queue.cpp)
-add_executable(BST Tree/BST.cpp)
+add_executable(BST Tree/BST.cpp
+        DivideAndConquer/AlgoLab_findPresentanteOfMajority.cpp
+)
+add_executable(AlgoLab_findPresentanteOfMajority DivideAndConquer/AlgoLab_findPresentanteOfMajority.cpp
+        Algorithms/radixSort.cpp
+        DivideAndConquer/homework_DandC.cpp)
+add_executable(radixSort Algorithms/radixSort.cpp)
+add_executable(homework_DandC DivideAndConquer/homework_DandC.cpp)
