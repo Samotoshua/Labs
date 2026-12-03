@@ -69,25 +69,28 @@ int presentanteOfMajority_DivideAndConquer(int *arr, int n, int left, int right)
 
 
 int main() {
-    int n = 5;
+    srand(time(nullptr));
+
+
+    int n = 10;
     int *arr = new int[n];
 
-    arr[0] = 1;
-    arr[1] = 2;
-    arr[2] = 1;
-    arr[3] = 2;
-    arr[4] = 2;
+    // arr[0] = 1;
+    // arr[1] = 2;
+    // arr[2] = 1;
+    // arr[3] = 2;
+    // arr[4] = 2;
 
 
 
-    // fillArray(arr, n);
+    fillArray(arr, n);
     printArray(arr, n);
 
     cout << endl;
 
-    cout << presentanteOfMajority_Linear(arr,5);
+    cout << "Linear: " << presentanteOfMajority_Linear(arr,n);
     cout << endl;
-    cout << presentanteOfMajority_DivideAndConquer(arr,n, 0, n-1);
+    cout << "Divide And Conquer: "<< presentanteOfMajority_DivideAndConquer(arr,n, 0, n-1);
 
     delete[] arr;
 
